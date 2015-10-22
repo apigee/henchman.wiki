@@ -1,1 +1,0 @@
-Henchman is a non-agent based orchestration and automation tool created in Go, and inspired by Ansible.
