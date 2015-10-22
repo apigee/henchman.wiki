@@ -1,10 +1,47 @@
 ## What is a Module?
-All modules will return a struct with the fields: Msg, Output, State
-('ok' , 'changed', 'skipped', 'failed', 'unreachable')
+
 
 ## Creating a Module
-Filler for now
+Inputs to modules will be in the format of a JSON string.  Modules should read system input and apply it through a JSON parser.  In the case of a module written in python, using json.loads(...) is recommended.  In addition, 
+all modules should return a json object with the fields:   
+*Msg: 
+*Output
+*State  
+('ok' , 'changed', 'skipped', 'failed', 'unreachable')
 
+This is a skeleton of a module written in python.  Refer to the shell module for a more detailed example.
+```python
+#!/usr/bin/env python
+
+import sys
+import json
+import os
+import subprocess
+
+# convert the input string to a json format
+params = json.loads(sys.stdin.read())
+
+# Params for this module
+# foo:  does bar
+# bar:  does foo
+result = {}
+try:
+    foo = params.get("foo", "/bin/sh")
+    bar = params.get("bar")
+
+    if not foo:
+        raise Exception("Required parameter 'foo' not found")
+    
+    result["status"] = "ok"
+    result["output"] = "Generally the output of the functions"
+    result["msg"] = "Successfully exec'ed command"
+except Exception as e:
+    result["status"] = "error"
+    result["msg"] = str(e)
+
+# convert the result to a json string to be consumed by henchman
+print json.dumps(result)
+```
 ## List of Modules Available
 #### copy
 Copy the specified file to the destination.
