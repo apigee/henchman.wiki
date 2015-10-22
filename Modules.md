@@ -1,26 +1,35 @@
 ## What is a Module?
-
+Modules are "plugins" which get executed in each task.  Modules are generally scripts which perform various commands such as running a shell command, manage packages, cURL requests, etc.
 
 ## Creating a Module
-Inputs to modules will be in the format of a JSON string.  Modules should read system input and apply it through a JSON parser.  In the case of a module written in python, using json.loads(...) is recommended.  In addition, 
-all modules should return a json object with the fields:   
-*Msg: 
-*Output
-*State  
+Inputs to modules will be in the format of a JSON object as a string.  Modules should read system input and apply it through a JSON parser.  
+In addition, all modules should return a stringified JSON object with the fields:   
+* Msg 
+* Output
+* State  
 ('ok' , 'changed', 'skipped', 'failed', 'unreachable')
 
-This is a skeleton of a module written in python.  Refer to the shell module for a more detailed example.
+Modules should be placed in the `modules` folder located in the same level as `main.go`, and can be accessed by tasks by which the module is named.  In addition, modules can be created in two ways.  The first being a standalone script using only standard libraries.  For example, the `shell` module is a standalone script.  The second method is to create a directory of what the module is to be called.  In this directory there should be a script named `exec` and any packages/libraries/modules the `exec` script depends on.  The `curl` module is an example of this method.
+  
+This is a skeleton of a module written in python.  Refer to the shell or curl module for a detailed example.
 ```python
 #!/usr/bin/env python
 
 import sys
 import json
 import os
-import subprocess
+
+# if this module is using method two
+sys.path.append(os.path.dirname(os.path.realpath(__file__)) + "/package_name")
+import package_name
 
 # convert the input string to a json format
 params = json.loads(sys.stdin.read())
 
+# NOTE: How a call for this module would look like in a task
+# - name: "task dummy"
+#   skeleton: foo="bar" bar="foo"
+#
 # Params for this module
 # foo:  does bar
 # bar:  does foo
@@ -39,7 +48,7 @@ except Exception as e:
     result["status"] = "error"
     result["msg"] = str(e)
 
-# convert the result to a json string to be consumed by henchman
+# convert the result to a string to be consumed by henchman
 print json.dumps(result)
 ```
 ## List of Modules Available
