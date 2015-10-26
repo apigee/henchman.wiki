@@ -1,4 +1,4 @@
-Pongo2 templating is supported in plans. However, the templating is only limited to accessing variables and applying filters to these variables. Templating can be used by calling {{ }} within the plan. To access variables in a pongo2 template dot notation is needed.  [Here is a list of built in pongo2 filters](https://github.com/flosch/pongo2/blob/master/docs/filters.md).  For more documentation on the pongo2 templating engine, go [here](https://www.florian-schlachter.de/post/pongo2/).  
+Pongo2 templating is supported in plans. However, the templating is only limited to accessing variables and applying filters to these variables. Templating can be used by calling {{ }} within the plan. To access variables pongo2 template dot notation is needed.  [Here is a list of built in pongo2 filters](https://github.com/flosch/pongo2/blob/master/docs/filters.md).  For more documentation on the pongo2 templating engine, go [here](https://www.florian-schlachter.de/post/pongo2/).  
 
 The example below is all you need though.  
 
