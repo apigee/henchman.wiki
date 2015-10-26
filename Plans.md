@@ -1,7 +1,7 @@
-A plan is a collection of tasks written in YAML notation.  Pongo2 templating is supported in plans.  However, the templating is only limited to accessing variables and applying filters to these variables.  Templating can be used by calling `{{ }}` within the plan.  Examples will be shown below.
+A plan is a collection of tasks written in YAML notation.  Pongo2 templating is supported in plans.  For more information about templating, go [here](https://github.com/apigee/henchman/wiki/Templating)
 
 Insert a fat Plan example here with all features
-Insert pratical use case here
+Insert practical use case here
 
 ### Hosts
 Explain features of hosts section.  Include Examples
