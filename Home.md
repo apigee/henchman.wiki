@@ -1,7 +1,7 @@
 Welcome to the henchman wiki!
 
 
-[What is Henchman](https://github.com/apigee/henchman/wiki/What-is-Henchman)  
+[What is Henchman and why we are building it](https://github.com/apigee/henchman/wiki/What-is-Henchman-and-why-we-are-building-it)  
 [Building Henchman](https://github.com/apigee/henchman/wiki/Building-Henchman)  
 [How to Use](https://github.com/apigee/henchman/wiki/How-to-Use)  
 [Inventories](https://github.com/apigee/henchman/wiki/Inventories)  
