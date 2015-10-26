@@ -2,7 +2,7 @@
 Modules are "plugins" which get executed in each task.  Modules are generally scripts which perform various commands such as running a shell command, manage packages, cURL requests, etc.
 
 ## Creating a Module
-Creating modules are easy! Inputs to modules will be in the format of a JSON object as a string.  The module only needs read system input and apply it through a JSON parser to received the module parameters.  After all the module executes, it only need to return a stringified JSON object with the fields:   
+Creating modules are easy! Inputs to modules will be in the format of a JSON object as a string.  The module only need to read system input and apply it through a JSON parser to receive the module parameters.  After the module executes, it only needs to return a stringified JSON object with the fields:   
 * Msg 
 * Output
 * State  
