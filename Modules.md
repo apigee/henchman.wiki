@@ -6,8 +6,8 @@ Creating modules are easy! Inputs to modules will be in the format of a JSON obj
 * Msg 
 * Output
 * State  
-('ok' , 'changed', 'skipped', 'failed', 'unreachable')
-
+('ok' , 'changed', 'skipped', 'failure', 'error', 'unreachable')  
+  
 Modules should be placed in the `modules` folder located in the same level as `main.go`, and can be accessed by tasks by which the module is named.  In addition, modules can be created in two ways.  The first being a standalone script using only standard libraries.  For example, the `shell` module is a standalone script.  The second method is to create a directory of what the module is to be called.  In this directory there should be a script named `exec` and any packages/libraries/modules the `exec` script depends on.  The `curl` module is an example of this method.
   
 This is a skeleton of a module written in python.  Refer to the shell or curl module for a detailed example.
