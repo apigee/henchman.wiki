@@ -39,7 +39,7 @@ tasks:
      shell: cmd="echo hello" loglevel=debug
      register: first
 
-     # when params have to encase the key in when parameters using single quotes.  --> ''
+     # when params have to encase the key in single quotes.
      # it is not necessary to, but it is recommended in most cases.
      # such as comparing to string literals or using filters with parameters
    - name: "Task Two"
