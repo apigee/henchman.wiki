@@ -55,28 +55,45 @@ print json.dumps(result)
 Copy the specified file to the destination.  
 Params:
 * src - location of file to be copied
-* dest - location of file to be stored
-
-#### template
-Renders and copies over a file.  
+* dest - location of file to be stored  
+  
+#### curl
+Executes curl commands.  Currently only supports GET, PUT, POST, DELETE, OPTIONS.  
 Params:
-* src - location of file to be copied
-* dest - location of file to be stored
+* url - Url to be curl'd (required)
+* http - Set the http method.  Defaults to GET.
+* headers - Sets header values.  To set headers, use "key:value,key:value" format.
+* data - Sets any data to be sent (E.G for Post calls). Use "key:value,key:value" format.
+* loglevel - if set to 'debug', the output will be sent back as a string.  
 
+Returns:
+* State - ok or error
+* Msg - If the http call succeeds or not.  Will also notify of non supported Content-Types as the payload.
+* Output - the payload with key value pairs of...
+  * status - status code
+  * headers - map of headers (NOTE: all key and values are strings)
+  * body - map of the payload (NOTE: currently only converts json and xml payloads.  To add more supported Content-Types submit an issue)  
+  
+#### rpm
+Install a package using rpm.  
+Params:
+* url - url that provides the rpm that should be installed
+* loglevel - if debug, it shows you the entire output as part of 'output' key  
+  
 #### shell
 Runs a shell command.  
 Params:
 * chdir - cd into the given directory to execute the shell command
 * shell - The shell to use, by default it's /bin/sh
 * cmd - The command to run. Wrapped by quotes if there are spaces. (required)
-* loglevel - if debug, it shows you the entire output as part of 'output' key
-
-#### rpm
-Install a package using rpm.  
+* loglevel - if debug, it shows you the entire output as part of 'output' key  
+  
+#### template
+Renders and copies over a file.  
 Params:
-* url - url that provides the rpm that should be installed
-* loglevel - if debug, it shows you the entire output as part of 'output' key
-
+* src - location of file to be copied
+* dest - location of file to be stored
+  
 #### yum
 Install a package using yum.  
 Params:
