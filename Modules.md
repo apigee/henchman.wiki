@@ -45,7 +45,8 @@ try:
     result["msg"] = "Successfully exec'ed command"
 except Exception as e:
     result["status"] = "error"
-    result["msg"] = str(e)
+    result["msg"] = "Exec'ed command failed"
+    result["output"] = str(e)
 
 # convert the result to a string to be consumed by henchman
 print json.dumps(result)
@@ -64,7 +65,6 @@ Params:
 * http - Set the http method.  Defaults to GET.
 * headers - Sets header values.  To set headers, use "key:value,key:value" format.
 * data - Sets any data to be sent (E.G for Post calls). Use "key:value,key:value" format.
-* loglevel - if set to 'debug', the output will be sent back as a string.  
 
 Returns:
 * State - ok or error
@@ -86,7 +86,6 @@ Params:
 * chdir - cd into the given directory to execute the shell command
 * shell - The shell to use, by default it's /bin/sh
 * cmd - The command to run. Wrapped by quotes if there are spaces. (required)
-* loglevel - if debug, it shows you the entire output as part of 'output' key  
   
 #### template
 Renders and copies over a file.  
