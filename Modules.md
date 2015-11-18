@@ -78,7 +78,6 @@ Returns:
 Install a package using rpm.  
 Params:
 * url - url that provides the rpm that should be installed
-* loglevel - if debug, it shows you the entire output as part of 'output' key  
   
 #### shell
 Runs a shell command.  
@@ -97,4 +96,3 @@ Params:
 Install a package using yum.  
 Params:
 * package - the name of the package to be installed
-* loglevel - if debug, it shows you the entire output as part of 'output' key
