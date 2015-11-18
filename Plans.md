@@ -40,8 +40,9 @@ vars:
 hosts:
    - individual
 tasks:
+     # The shell command executed will be "echo iptables"
    - name: "Task One"
-     shell: cmd="echo hello"
+     shell: cmd="echo {{ vars.service }}"
      register: first
      debug: true
 
