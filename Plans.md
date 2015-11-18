@@ -41,16 +41,31 @@ hosts:
    - individual
 tasks:
    - name: "Task One"
-     shell: cmd="echo hello" loglevel=debug
+     shell: cmd="echo hello"
      register: first
+     debug: true
 
-     # when params have to encase the key in single quotes.
-     # it is not necessary to, but it is recommended in most cases.
-     # such as comparing to string literals or using filters with parameters
+     # When params have to encase the key in single quotes.
+     # It is not necessary to, but it is recommended in most cases.
+     # Such as comparing to string literals or using filters with parameters.
    - name: "Task Two"
      copy: src="~/files/hello.txt" dest="~/"
      when: 'first.State == "changed"'
+     
+     # this task will produce an error. Errors generally stop the execution of an entire plan.
+     # In this case, it will be skipped and noted.
    - name: "Task Three"
-     shell: cmd="echo goodbye"
+     shell: cmd="echo ads9081233j*&6vv0x"
+     local: true
+     ignore_errors: true
+
+     # This will include all tasks of includedTasks.yaml at this spot in the plan.
+     # NOTE: included tasks are similar to plans except only two fields will be recognized
+     #       the name, and tasks fields.  To have vars for that specific task set use vars
+     #       at the plan level.
+   - name: "Included Tasks"
+     include: includedTasks.yaml
+     vars:
+        service: notIpTables
 ```
    
