@@ -13,18 +13,19 @@ Explain all aspects and features of Vars here.  Include Examples
 ### Tasks
 Tasks are a list of individual task in a YAML format.
 Available fields for tasks are as follows:
+* `debug` - A boolean value.  If set to true, task outputs will be printed and logged.  
+* `ignore_errors` - A boolean value.  If set to true, the plan won't stop when the task returns an error.  
+* `include` - Includes another list of tasks.  If this field is present no other field will be processed.
+* `local` - A boolean value. Defaults to false.  If `local: true` is specified, the task will be run on `localhost`.
 * `name` (required) - The name of the task
 * `module` (required) - Module to be ran.  Usually have parameters following this format `key="value" key2="{{ value2 }}"`.  It is recommended to place values in quotes, and REQUIRED to be in quotes for templating.
-* `local` - A boolean value. Defaults to false.  If `local: true` is specified, the task will be run on `localhost`.
 * `register` - Stores the `State, Msg, Output` to be accessed by other tasks.
+* `sudo` - A boolean value.  Setting this to true runs the task as a sudo user.
+* `vars' - Allows the use of a specific set of variables for the particular task.  Generally used to set variables for included tasks.
 * `when` - Allows conditional statements. Everything in this field is going to be evaluated using pongo2 templating.  DO NOT include `{{ }}` in this field.  Make sure to encompass the value with ''. Go into more detail this. (include examples here or in the example plan?)
-* `include` - Includes another list of tasks.  If this field is present no other field will be processed.
-* `var`s - Allows the use of a specific set of variables for the particular task.  Generally used to set variables for included tasks.
-* `ignore_errors` - A boolean value.  If set to true, the plan won't stop when the task returns an error.  
-* `debug` - A boolean value.  If set to true, task outputs will be printed and logged.  
 
 ### Plan Level Variables
-Setting debug or sudo at a plan level will set all task level fields to that field.
+Setting `debug` or `sudo` at a plan level will set all task level fields to that field.
 
 ### Plan Example
 Maybe include an actual plan example
