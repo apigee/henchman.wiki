@@ -8,6 +8,7 @@ Explain features of hosts section.  Include Examples
 When there is no host section, the full inventory is loaded in
 
 ### Vars
+`vars.current_hostname` will get the machine's hostname or ip address. 
 Explain all aspects and features of Vars here.  Include Examples
 
 ### Tasks
