@@ -56,7 +56,7 @@ print json.dumps(result)
 Copy the specified file to the destination.  
 Params:
 * src - location of file to be copied
-* dest - location of file to be stored  
+* dest - location of file to be stored (relative paths are start at "~/", e.g "./" would be the users home folder) 
   
 #### curl
 Executes curl commands.  Currently only supports GET, PUT, POST, DELETE, OPTIONS.  
