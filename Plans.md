@@ -24,6 +24,7 @@ Available fields for tasks are as follows:
 * `name` (required) - The name of the task
 * `module` (required) - Module to be ran.  Usually have parameters following this format `key="value" key2="{{ value2 }}"`.  It is recommended to place values in quotes, and REQUIRED to be in quotes for templating.
 * `register` - Stores the `State, Msg, Output` to be accessed by other tasks.
+* `retry` - This is an int which specifies the number of times to retry the task if a task has a result of error, failure, or ignore. 
 * `sudo` - A boolean value.  Setting this to true runs the task as a sudo user.
 * `vars' - Allows the use of a specific set of variables for the particular task.  Generally used to set variables for included tasks.
 * `when` - Allows conditional statements. Everything in this field is going to be evaluated using pongo2 templating.  DO NOT include `{{ }}` in this field.  Make sure to encompass the value with ''. Go into more detail this. (include examples here or in the example plan?)
