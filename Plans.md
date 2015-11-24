@@ -29,7 +29,14 @@ Available fields for tasks are as follows:
 * `vars' - Allows the use of a specific set of variables for the particular task.  Generally used to set variables for included tasks.
 * `when` - Allows conditional statements. Everything in this field is going to be evaluated using pongo2 templating.  DO NOT include `{{ }}` in this field.  Make sure to encompass the value with ''. Go into more detail this. (include examples here or in the example plan?)
 
-NOTE: Here are the possible task result states: 'ok' , 'changed', 'skipped', 'ignored', 'failure', 'error', 'unreachable'
+####task result states
+* `ok` - The module succeeded in its execution.
+* `changed` - Similar to ok, signifies a file(s) has been changed.
+* `skipped` - If a timeout occurs the task will be marked as skipped (currently no task will return this state).
+* `ignored` - If `ignore_errors` is set to true, and `error` or `failure` state will be set to this.
+* `failure` - Similar to error. 
+* `error` - Similar to failure. 
+* `unreachable` - If the task could not connect to the remote system.
 ### Plan Level Variables
 Setting `debug` or `sudo` at a plan level will set all task level fields to that field.
 
