@@ -53,7 +53,7 @@ print json.dumps(result)
 ```
 ## List of Modules Available
 #### copy
-Copy the specified file or folder to the destination.  If sudo is specified the owner:group of the file/folder will belong to root
+Copy the specified file or folder to the destination.  If sudo is specified the owner:group of the file/folder will belong to root.  
 Params:
 * src (required) - location of file to be copied
 * dest (required)- location of file to be stored (relative paths are start at "~/", e.g "./" would be the users home folder)
