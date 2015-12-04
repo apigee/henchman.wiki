@@ -56,7 +56,7 @@ print json.dumps(result)
 Copy the specified file or folder to the destination.  If sudo is specified the owner:group of the file/folder will belong to root.  
 Params:
 * src (required) - location of file to be copied
-* dest (required)- location of file to be stored (relative paths are start at "~/", e.g "./" would be the users home folder)
+* dest (required)- location of file to be stored (Absolute paths give the best results)
 * owner - defaults to the user.  Can be overridden
 * group - defaults to the user.  Can be overridden  
 * mode - defaults to 644 for files and 775 for directories.
