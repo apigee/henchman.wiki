@@ -53,10 +53,14 @@ print json.dumps(result)
 ```
 ## List of Modules Available
 #### copy
-Copy the specified file to the destination.  
+Copy the specified file or folder to the destination.  If sudo is specified the owner:group of the file/folder will belong to root
 Params:
-* src - location of file to be copied
-* dest - location of file to be stored (relative paths are start at "~/", e.g "./" would be the users home folder) 
+* src (required) - location of file to be copied
+* dest (required)- location of file to be stored (relative paths are start at "~/", e.g "./" would be the users home folder)
+* owner - defaults to the user.  Can be overridden
+* group - defaults to the user.  Can be overridden  
+* mode - defaults to 644 for files and 775 for directories.
+
   
 #### curl
 Executes curl commands.  Currently only supports GET, PUT, POST, DELETE, OPTIONS.  
