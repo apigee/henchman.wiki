@@ -9,8 +9,11 @@ When there is no host section, the full inventory is loaded in
 
 ### Vars
 `vars.current_hostname` will get the machine's hostname or ip address.   
-`vars.group_name`, where group_name is equal to any group name specified in the inventory will return an array of all the hosts in that group.  
-`vars.all_hosts` will return a list of every host specified in the inventory.  
+`vars.inv.group_name`, where group_name is equal to any group name specified in the inventory will return an array of all the hosts in that group.  
+`vars.inv.all_hosts` will return a list of every host specified in the inventory.  
+
+Vars can be included in tasks, plans, and inventories.  Here's the priority of vars at each level, meaning the higher priority vars will override the lower priority vars if there are duplicates.  
+`tasks > inv hosts > inv group > plans > inv globals`  
 
 Explain all aspects and features of Vars here.  Include Examples
 
