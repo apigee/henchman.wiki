@@ -15,6 +15,8 @@ When there is no host section, the full inventory is loaded in
 Vars can be included in tasks, plans, and inventories.  Here's the priority of vars at each level, meaning the higher priority vars will override the lower priority vars if there are duplicates.  
 `tasks > inv hosts > inv group > plans > inv globals`  
 
+In addition, plan level vars can be referenced in an included task using pongo2 notation.  Refer to the last task in the example below.  
+
 Explain all aspects and features of Vars here.  Include Examples
 
 ### Tasks
@@ -85,5 +87,6 @@ tasks:
      include: includedTasks.yaml
      vars:
         service: notIpTables
+        original_service: {{ service }}
 ```
    
