@@ -91,10 +91,11 @@ Params:
 * cmd - The command to run. Wrapped by quotes if there are spaces. (required)
   
 #### template
-Renders and copies over a file.  
+Renders and copies over a file/folder.  
 Params:
-* src - location of file to be copied
-* dest - location of file to be stored
+* src - location of file/folder to be copied
+* dest - location of file/folder to be stored
+* ext - Any file/folder containing these file extensions won't be rendered. E.G "zip,sh,tar"
   
 #### yum
 Install a package using yum.  
