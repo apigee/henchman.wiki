@@ -22,7 +22,7 @@ global_vars:
    service: iptables
    test: 50
 ```
-In addition, henchman transport variables can also be overridden.  Henchman transport variables at the hosts_vars level take the highest precedence, then group level, and finally global level.
+In addition, henchman transport variables can also be overridden.  Henchman transport variables at the hosts_vars level take the highest precedence, then group level, and finally global level. A few henchman transport variables include `henchman_keyfile, henchman_username`.
 Example:
 ```yaml
 groups:
