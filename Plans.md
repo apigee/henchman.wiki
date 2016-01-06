@@ -87,6 +87,6 @@ tasks:
      include: includedTasks.yaml
      vars:
         service: notIpTables
-        original_service: {{ service }}
+        key: {{ vars.keys.first }}
 ```
    
