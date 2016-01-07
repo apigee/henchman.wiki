@@ -56,7 +56,7 @@ print json.dumps(result)
 Copy the specified file or folder to the destination.  If sudo is specified the owner:group of the file/folder will belong to root.  
 Params:
 * src (required) - location of file to be copied
-* dest (required)- location of file to be stored (Absolute paths give the best results)
+* dest (required)- location of file to be stored (Absolute paths give the best results). This will be the file/folder name NOT the folder it's in.
 * owner - defaults to the user.  Can be overridden
 * group - defaults to the user.  Can be overridden  
 * mode - defaults to 644 for files and 775 for directories.
@@ -94,7 +94,7 @@ Params:
 Renders and copies over a file/folder.  
 Params:
 * src - location of file/folder to be copied
-* dest - location of file/folder to be stored
+* dest - location of file/folder to be stored. This will be the file/folder name NOT the folder it's in.
 * ext - Any file/folder containing these file extensions won't be rendered. E.G "zip,sh,tar"
   
 #### yum
