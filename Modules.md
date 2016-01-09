@@ -57,6 +57,7 @@ Copy the specified file or folder to the destination.  If sudo is specified the 
 Params:
 * src (required) - location of file to be copied
 * dest (required)- location of file to be stored (Absolute paths give the best results). This will be the file/folder name NOT the folder it's in.
+* override - Defaults to true.  If false the src file/folder retains its name and will be placed in the folder specified in dest.
 * owner - defaults to the user.  Can be overridden
 * group - defaults to the user.  Can be overridden  
 * mode - defaults to 644 for files and 775 for directories.
@@ -94,7 +95,8 @@ Params:
 Renders and copies over a file/folder.  
 Params:
 * src - location of file/folder to be copied
-* dest - location of file/folder to be stored. This will be the file/folder name NOT the folder it's in.
+* dest - location of file/folder to be stored
+* override - Defaults to true.  If false the src file/folder retains its name and will be placed in the folder specified in dest.
 * ext - Any file/folder containing these file extensions won't be rendered. E.G "zip,sh,tar"
   
 #### yum
