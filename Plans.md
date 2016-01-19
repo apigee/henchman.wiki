@@ -32,6 +32,7 @@ Available fields for tasks are as follows:
 * `retry` - This is an int which specifies the number of times to retry the task if a task has a result of error, failure, or ignore. 
 * `sudo` - A boolean value.  Setting this to true runs the task as a sudo user.
 * `vars' - Allows the use of a specific set of variables for the particular task.  Generally used to set variables for included tasks.
+* `with_items` - Accepts a list.  This simulates a for loop.  Look at the example below for more use cases.  To use the items in this list, use `{{ item }}` in the task.
 * `when` - Allows conditional statements. Everything in this field is going to be evaluated using pongo2 templating.  DO NOT include `{{ }}` in this field.  Make sure to encompass the value with ''. Go into more detail this. (include examples here or in the example plan?)
 
 ####task result states
@@ -56,6 +57,9 @@ vars:
    keys:
       first: abcd1234
       second: efgh5678
+   strList:
+      - "firstItem"
+      - "secondItem"
 hosts:
    - individual
 tasks:
@@ -88,5 +92,21 @@ tasks:
      vars:
         service: notIpTables
         key: {{ vars.keys.first }}
+
+     # This will create two tasks each with the {{ item }} as the specified thing in with_items
+   - name: "With Items Use One"
+     shell: cmd="echo {{ item }}"
+     with_items:
+        - testOne
+        - testTwo
+   - name: "With Items {{ item.name }} Use Two"
+     shell: cmd="echo {{ item.value }}"
+     with_items:
+        - { name: 'testOne', value: 'one' }
+        - { name: 'testTwo', value: 'two' }
+   - name: "With Items Use Three"
+     shell: cmd="echo {{ item }}"
+     with_items: "{{ vars.strList }}"
+
 ```
    
