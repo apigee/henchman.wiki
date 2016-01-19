@@ -41,8 +41,9 @@ Available fields for tasks are as follows:
 * `skipped` - If a timeout occurs the task will be marked as skipped (currently no task will return this state).
 * `ignored` - If `ignore_errors` is set to true, and `error` or `failure` state will be set to this.
 * `failure` - Similar to error. 
-* `error` - Similar to failure. 
-* `unreachable` - If the task could not connect to the remote system.
+* `error` - If an error occurred while running the module.  For example if shell command returns a non-zero exit status. 
+* `unreachable` - If the task could not connect to the remote system.  
+
 ### Plan Level Variables
 Setting `debug` or `sudo` at a plan level will set all task level fields to that field.
 
