@@ -85,6 +85,7 @@ Params:
 * url - url that provides the rpm that should be installed
   
 #### shell
+NOTE: this module is written in ruby and requires the use of ruby 1.9.3.  
 Runs a shell command.  
 Params:
 * chdir - cd into the given directory to execute the shell command
