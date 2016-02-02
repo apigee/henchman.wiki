@@ -91,6 +91,7 @@ Params:
 * chdir - cd into the given directory to execute the shell command
 * shell - The shell to use, by default it's /bin/sh
 * cmd - The command to run. Wrapped by quotes if there are spaces. (required)
+* env - Environment variables to be run with the cmd.  E.G "key=value key=value key=value"  
   
 #### template
 Renders and copies over a file/folder.  
@@ -103,4 +104,6 @@ Params:
 #### yum
 Install a package using yum.  
 Params:
-* package - the name of the package to be installed
+* name - the name of the package to be installed
+* version - the version of the package to be installed.  Use latest or omit this field to use the latest version
+* state - specify present or absent to specify if yum should install or uninstall the package.  If present then the package will check if package exists and install it if it does not exist.  Absent does the opposite.
