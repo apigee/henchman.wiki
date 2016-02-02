@@ -107,3 +107,4 @@ Params:
 * name - the name of the package to be installed
 * version - the version of the package to be installed.  Use latest or omit this field to use the latest version
 * state - specify present or absent to specify if yum should install or uninstall the package.  If present then the package will check if package exists and install it if it does not exist.  Absent does the opposite.
+* repo - specify the repo to use.
