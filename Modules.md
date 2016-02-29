@@ -53,15 +53,16 @@ print json.dumps(result)
 ```
 ## List of Modules Available
 #### copy
-Copy the specified file or folder to the destination.  If sudo is specified the owner:group of the file/folder will belong to root.  
+Copy the specified file or folder to the destination.
 Params:
 * src (required) - location of file to be copied
 * dest (required)- location of file to be stored (Absolute paths give the best results). This will be the file/folder name NOT the folder it's in.
-* override - Defaults to true.  If false the src file/folder retains its name and will be placed in the folder specified in dest.
 * owner - defaults to the user.  Can be overridden
 * group - defaults to the user.  Can be overridden  
 * mode - defaults to 644 for files and 775 for directories.
-
+* override - Defaults to true.  
+  * If false and the dest is a file, nothing will happen, else it will be overwritten.  
+  * If the dest is a folder and the src is a folder, the two folders will be merged.  If the override is true existing files with the same name will be overwritten, otherwise existing files with the same name will be preserved.
   
 #### curl
 Executes curl commands.  Currently only supports GET, PUT, POST, DELETE, OPTIONS.  
@@ -99,7 +100,10 @@ Params:
 * src - location of file/folder to be copied
 * dest - location of file/folder to be stored
 * override - Defaults to true.  If false the src file/folder retains its name and will be placed in the folder specified in dest.
-* ext - Any file/folder containing these file extensions won't be rendered. E.G "zip,sh,tar"
+* ext - Any file/folder containing these file extensions won't be rendered. Default exts are "zip,sh,tar"
+* override - Defaults to true.  
+  * If false and the dest is a file, nothing will happen, else it will be overwritten.  
+  * If the dest is a folder and the src is a folder, the two folders will be merged.  If the override is true existing files with the same name will be overwritten, otherwise existing files with the same name will be preserved.
   
 #### yum
 Install a package using yum.  
