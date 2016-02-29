@@ -59,7 +59,7 @@ Params:
 * dest (required)- location of file to be stored (Absolute paths give the best results). This will be the file/folder name NOT the folder it's in.
 * owner - defaults to the user.  Can be overridden
 * group - defaults to the user.  Can be overridden  
-* mode - defaults to 644 for files and 775 for directories.
+* mode - defaults to 0644 for files and 0775 for directories.
 * override - Defaults to true.  
   * If false and the dest is a file, nothing will happen, else it will be overwritten.  
   * If the dest is a folder and the src is a folder, the two folders will be merged.  If the override is true existing files with the same name will be overwritten, otherwise existing files with the same name will be preserved.
@@ -86,7 +86,6 @@ Params:
 * url - url that provides the rpm that should be installed
   
 #### shell
-NOTE: this module is written in ruby and requires the use of ruby 1.9.3.  
 Runs a shell command.  
 Params:
 * chdir - cd into the given directory to execute the shell command
